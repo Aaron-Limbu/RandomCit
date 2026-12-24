@@ -6,5 +6,7 @@ bool game_load_media(struct Game *g){
         fprintf(stderr,"Error loading Yui: %s\n",SDL_GetError());
         return false;
     }
+
+
     return true;
 }

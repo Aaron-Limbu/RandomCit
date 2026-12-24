@@ -1,6 +1,10 @@
 #include "g_init.h"
 
 bool game_init_sdl(struct Game *g){
+    if(!TTF_Init()){
+        fprintf(stderr,"ERror initializing TTF: %s\n",SDL_GetError());
+        return false;
+    }
     if(!SDL_Init(SDL_FLAGS)){
         fprintf(stderr,"Error Initializing SDL3: %s\n",SDL_GetError());
         return false; 

@@ -1,6 +1,7 @@
 #include "b.h"
 #include "g_init.h"
 #include "m_init.h"
+#include "t.h"
 
 void game_renderColor(struct Game *g);
 void game_events(struct Game *g);
@@ -20,6 +21,9 @@ bool game_new(struct Game **game){
     if(!game_load_media(g)){
         return false; 
     }
+    if(!text_new(&g->ftext,g->renderer)){
+        return false;
+    }
     g->is_running=true;
     srand((unsigned)time(NULL));
 
@@ -29,6 +33,10 @@ bool game_new(struct Game **game){
 void game_free(struct Game **game){
     if(*game){
         struct Game *g = *game;
+        if(g->ftext){
+            text_free(&g->ftext);
+        }
+
         if(g->background){
             SDL_DestroyTexture(g->background);
             g->background = NULL;
@@ -41,6 +49,8 @@ void game_free(struct Game **game){
             SDL_DestroyRenderer(g->renderer);
             g->renderer = NULL;
         }
+
+        TTF_Quit();
         SDL_Quit();
         free(g);
         g= NULL;
@@ -55,24 +65,24 @@ void game_renderColor(struct Game *g){
 
 void game_events(struct Game *g){
     while(SDL_PollEvent(&g->event)){
-            switch (g->event.type){
-                case SDL_EVENT_QUIT:
-                    g->is_running = false;
+        switch (g->event.type){
+            case SDL_EVENT_QUIT:
+                g->is_running = false;
                     break;
-                case SDL_EVENT_KEY_DOWN:
-                    switch (g->event.key.scancode){
-                        case SDL_SCANCODE_ESCAPE:
-                            g->is_running=false;
+            case SDL_EVENT_KEY_DOWN:
+                switch (g->event.key.scancode){
+                    case SDL_SCANCODE_ESCAPE:
+                        g->is_running=false;
                             break;
-                        case SDL_SCANCODE_SPACE:
-                            game_renderColor(g);
-                            break;
-                        default: 
-                            break;
-                    }
-                    break;
-                default:
-                    break;
+                    case SDL_SCANCODE_SPACE:
+                        game_renderColor(g);
+                        break;
+                    default: 
+                        break;
+                }
+                break;
+            default:
+                break;
         }
     }
 }
@@ -80,8 +90,8 @@ void game_events(struct Game *g){
 void game_draw(struct Game *g){
    
     SDL_RenderClear(g->renderer);
-     SDL_RenderTexture(g->renderer,g->background,NULL,NULL);
-
+    SDL_RenderTexture(g->renderer,g->background,NULL,NULL);
+    text_draw(g->ftext);
     SDL_RenderPresent(g->renderer);
 }
 
