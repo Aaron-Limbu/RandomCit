@@ -3,12 +3,14 @@
 
 #include "a.h"
 #include "t.h"
+#include "p.h"
 
 struct Game {
     SDL_Window *window; 
     SDL_Renderer *renderer; 
     SDL_Texture *background; 
     struct Text *ftext;
+    struct Player *player;
     SDL_Event event;
     bool is_running;
 };

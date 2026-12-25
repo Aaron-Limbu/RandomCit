@@ -9,7 +9,7 @@ bool game_init_sdl(struct Game *g){
         fprintf(stderr,"Error Initializing SDL3: %s\n",SDL_GetError());
         return false; 
     }
-    g->window = SDL_CreateWindow(title,wwidht,wheight,0);
+    g->window = SDL_CreateWindow(title,wwidht,wheight,SDL_WINDOW_RESIZABLE);
     if(!g->window){
         fprintf(stderr,"Error creating window: %s\n",SDL_GetError());
         return false; 

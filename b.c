@@ -24,6 +24,9 @@ bool game_new(struct Game **game){
     if(!text_new(&g->ftext,g->renderer)){
         return false;
     }
+    if(!player_new(&g->player,g->renderer)){
+        return false;
+    }
     g->is_running=true;
     srand((unsigned)time(NULL));
 
@@ -33,6 +36,9 @@ bool game_new(struct Game **game){
 void game_free(struct Game **game){
     if(*game){
         struct Game *g = *game;
+        if(g->player){
+            player_free(&g->player);
+        }
         if(g->ftext){
             text_free(&g->ftext);
         }
@@ -89,6 +95,7 @@ void game_events(struct Game *g){
 
 void game_update(struct Game *g){
     text_update(g->ftext);
+    player_update(g->player);
 }
 
 void game_draw(const struct Game *g){
@@ -96,6 +103,7 @@ void game_draw(const struct Game *g){
     SDL_RenderClear(g->renderer);
     SDL_RenderTexture(g->renderer,g->background,NULL,NULL);
     text_draw(g->ftext);
+    player_draw(g->player);
     SDL_RenderPresent(g->renderer);
 }
 

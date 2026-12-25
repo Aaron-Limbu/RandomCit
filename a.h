@@ -28,6 +28,8 @@
 #define PI 3.14159265358979323846
 #endif
 
+#define PLAYER_V 5
+
 #endif
 
 //?
