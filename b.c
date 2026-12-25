@@ -1,11 +1,11 @@
 #include "b.h"
 #include "g_init.h"
 #include "m_init.h"
-#include "t.h"
 
 void game_renderColor(struct Game *g);
 void game_events(struct Game *g);
-void game_draw(struct Game *g);
+void game_updates(struct Game *g);
+void game_draw(const struct Game *g);
 
 bool game_new(struct Game **game){
     //heap 
@@ -87,7 +87,11 @@ void game_events(struct Game *g){
     }
 }
 
-void game_draw(struct Game *g){
+void game_update(struct Game *g){
+    text_update(g->ftext);
+}
+
+void game_draw(const struct Game *g){
    
     SDL_RenderClear(g->renderer);
     SDL_RenderTexture(g->renderer,g->background,NULL,NULL);
@@ -98,6 +102,7 @@ void game_draw(struct Game *g){
 void game_run(struct Game *g){
     while(g->is_running){
         game_events(g);
+        game_update(g);
         game_draw(g);
         SDL_Delay(16);
     }

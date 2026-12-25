@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <time.h>
+#include <math.h>
 
 #define SDL_FLAGS SDL_INIT_VIDEO
 
@@ -19,6 +20,13 @@
 #define fontsize 40
 #define fColor (SDL_Color){0,0,0,255}
 #define TEXT_D "YUI"
+#define TEXT_V  3
+#define WHITE_COLOR (SDL_Color){255,255,255,255}
+#define BUBBLE_RADIUS 15
+
+#ifndef PI
+#define PI 3.14159265358979323846
+#endif
 
 #endif
 
