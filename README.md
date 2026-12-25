@@ -4,6 +4,5 @@ SDL3 project
 compile
 
 ```bash 
-gcc a.c g_init.c b.c m_init.c -o a -lSDL3 -lSDL3_image -lSDL3_ttf 
-
+gcc a.c g_init.c t.c b.c m_init.c tb.c -o a -lSDL3 -lSDL3_image -lSDL3_ttf -lm 
 ```
