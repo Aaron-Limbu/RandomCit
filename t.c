@@ -32,9 +32,7 @@ bool text_new(struct Text **ftext,SDL_Renderer *trender){
     t->textImage = SDL_CreateTextureFromSurface(t->trender,surf);
     SDL_DestroySurface(surf);
     surf = NULL;
-    t->x_vel = TEXT_V;
-    t->y_vel = TEXT_V;
-
+    
     if(!t->textImage){
         fprintf(stderr,"Error Texture From Surface: %s\n",SDL_GetError());
         return false;
@@ -44,7 +42,9 @@ bool text_new(struct Text **ftext,SDL_Renderer *trender){
     //     return false;
     // }
     
-    
+    t->x_vel = TEXT_V;
+    t->y_vel = TEXT_V;
+
     return true;
 }
 void text_draw(const struct Text *t){

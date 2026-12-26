@@ -1,5 +1,5 @@
 #include "p.h"
-
+#include "tb.h"
 
 bool player_new(struct Player **player,SDL_Renderer *render){
     *player = calloc(1,sizeof(struct Player));
@@ -9,11 +9,37 @@ bool player_new(struct Player **player,SDL_Renderer *render){
     }
     struct Player *p = *player;
     p->renderer = render;
-    p->image = IMG_LoadTexture(p->renderer,"iwin.jpeg");
+    SDL_Surface *surf = IMG_Load("iwin.jpeg");
+    if(!surf){
+        fprintf(stderr,"Error loading Surface: %s\n",SDL_GetError());
+        return false;
+    }
+    SDL_Surface *bubble_surf = bubble_surface(surf,BUBBLE_RADIUS,WHITE_COLOR);
+    SDL_DestroySurface(surf);
+    surf = NULL; 
+    if(!bubble_surf){
+        return false;
+    }
+    p->image = SDL_CreateTextureFromSurface(p->renderer,bubble_surf);
+    SDL_DestroySurface(bubble_surf);
+    bubble_surf = NULL;
     if(!p->image){
         fprintf(stderr,"Error loading Player Image: %s\n",SDL_GetError());
         return false;
     }
+    //  p->image = IMG_LoadTexture(p->renderer,"iwin.jpeg");
+    // if(!p->image){
+    //     fprintf(stderr,"Error loading Player Image: %s\n",SDL_GetError());
+    //     return false;
+    // }
+    //     t->textImage = SDL_CreateTextureFromSurface(t->trender,surf);
+    // SDL_DestroySurface(surf);
+    // surf = NULL;
+    
+    // if(!t->textImage){
+    //     fprintf(stderr,"Error Texture From Surface: %s\n",SDL_GetError());
+    //     return false;
+    // }
     if(!SDL_GetTextureSize(p->image,&p->rect.w,&p->rect.h)){
         fprintf(stderr,"Error getting texture size: %s\n",SDL_GetError());
         return false; 
