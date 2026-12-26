@@ -1,5 +1,7 @@
 # Random Cit
-SDL3 project
+
+SDL3 practice 
+
 
 compile
 
