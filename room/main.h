@@ -11,7 +11,7 @@
 
 #define SDL_FLAGS SDL_INIT_VIDEO
 
-#define APP_TITLE "ZENIX"
+#define APP_TITLE "ROOM"
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
 

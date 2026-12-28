@@ -1,6 +1,7 @@
 #include "game.h"
 #include "init.h"
 #include "../map/map.h"
+#include "../Character/player.h"
 
 bool game_new(struct Game **game){
     *game = calloc(1,sizeof(struct Game));
@@ -15,6 +16,9 @@ bool game_new(struct Game **game){
     if(!load_map(g)){
         return false;
     }
+    if(!load_player(&g->player,g->renderer)){
+        return false;
+    }
     g->is_running = true;
     return true;
 }
@@ -23,13 +27,20 @@ bool game_new(struct Game **game){
 void game_draw(struct Game *game){
     SDL_RenderClear(game->renderer);
     SDL_RenderTexture(game->renderer,game->background,NULL,NULL);
+    player_draw(game->player);
+
     SDL_RenderPresent(game->renderer);
 
+}
+
+void game_update(struct Game *game){
+    player_texture_update(game->player);
 }
 
 void game_run(struct Game *game){
     while(game->is_running){
         game_events(game);
+        game_update(game);
         game_draw(game);
         SDL_Delay(16);
     }
@@ -59,7 +70,9 @@ void game_events(struct Game *game){
 void game_free(struct Game **game){
     if(*game){
         struct Game *g = *game;
-
+        if(g->player){
+            player_free(&g->player);
+        }
         if(g->background){
             SDL_DestroyTexture(g->background);
             g->background = NULL;

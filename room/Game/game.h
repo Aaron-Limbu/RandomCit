@@ -2,12 +2,14 @@
 #define GAME_H
 
 #include "../main.h"
+#include "../Character/player.h"
 
 struct Game {
     SDL_Window *window; 
     SDL_Renderer *renderer;
     SDL_Texture *background; 
     SDL_Event event ; 
+    struct Player *player;
     bool is_running;
 };
 
